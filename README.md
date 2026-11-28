@@ -66,3 +66,29 @@ Data warehouse design: see `paper/data_dictionary.md` and `paper/star_schema_ERD
 ## License
 
 MIT, see `LICENSE`.
+
+## More plots
+
+All committed in the repo; the README above already shows the ROC curves, the per-checkpoint F1 and the SHAP summary bar.
+
+![Confusion matrices for the three models on the held-out test set](results/confusion_matrices.png)
+
+![Cross-dataset generalization: F1-macro 0.632 when trained and tested on the UCI data, 0.243 on an unseen Kaggle dataset - the model does not generalize](results/cross_dataset_benchmark.png)
+
+![SHAP beeswarm: how each of the four final features pushes the risk probability up or down](results/shap_beeswarm.png)
+
+Per-student SHAP explanations (waterfalls):
+
+| High-risk student | Medium-risk student |
+|---|---|
+| <img src="results/shap_waterfall_high_risk.png" width="380"> | <img src="results/shap_waterfall_medium_risk.png" width="380"> |
+
+| Low-risk student | A false positive the model was confident about |
+|---|---|
+| <img src="results/shap_waterfall_low_risk.png" width="380"> | <img src="results/shap_waterfall_false_positive_wrongly_confident.png" width="380"> |
+
+From `paper/`:
+
+![Star schema of the data warehouse: fact_student_risk with student, course, semester and demographics dimensions](paper/star_schema_ERD.png)
+
+![Correlation heatmap of the features](paper/feature_correlation_heatmap.png)
